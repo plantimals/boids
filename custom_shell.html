@@ -62,7 +62,8 @@
 		const GODOT_CONFIG = $GODOT_CONFIG;
 		const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
 
-		// Override canvas resize to cap at safe WebGL limits
+		// Override for S3 compatibility - disable cross-origin isolation requirement
+		GODOT_CONFIG.ensureCrossOriginIsolationHeaders = false;
 		GODOT_CONFIG.canvasResizePolicy = 0; // We'll handle it manually
 
 		const engine = new Engine(GODOT_CONFIG);
