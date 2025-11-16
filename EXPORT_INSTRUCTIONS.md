@@ -3,10 +3,39 @@
 ## Prerequisites
 
 1. **Godot 4.x** installed on your system
-2. **WebGL export templates** installed in Godot
-   - Open Godot Editor
-   - Go to Editor → Manage Export Templates
-   - Download the templates for your Godot version
+2. **WebGL export templates** installed
+
+### NixOS Setup
+
+This project includes a `shell.nix` for a reproducible environment:
+
+```bash
+cd /home/rob/git/go/boids
+nix-shell
+```
+
+**Running the project:**
+- `godot` or `godot --path .` - Open editor with menus
+- `godot --path . --run` - Run game directly (no menus)
+
+### Installing Export Templates (NixOS)
+
+**Via Godot Editor:**
+1. `nix-shell` (to enter the environment)
+2. `godot --path .` (to open editor - note: NO --run flag!)
+3. Go to **Project → Export**
+4. Click **Manage Export Templates**
+5. Click **Download and Install**
+
+**Manual Download:**
+```bash
+mkdir -p ~/.local/share/godot/export_templates
+cd ~/.local/share/godot/export_templates
+wget https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_export_templates.tpz
+unzip Godot_v4.4.1-stable_export_templates.tpz
+mv templates 4.4.1.stable
+rm Godot_v4.4.1-stable_export_templates.tpz
+```
 
 ## Exporting for WebGL
 

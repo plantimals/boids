@@ -1,6 +1,6 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-# Simple HTTP server for testing WebGL export
+# HTTP server for Godot WebGL export with required CORS headers
 
 BUILD_DIR="./build/web"
 
@@ -15,4 +15,24 @@ echo "Press Ctrl+C to stop"
 echo ""
 
 cd "$BUILD_DIR"
-python3 -m http.server 8000
+
+# Use Python to create a custom HTTP server with CORS headers
+python3 -c "
+import http.server
+import socketserver
+
+PORT = 8000
+
+class CORSHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
+    def end_headers(self):
+        # Required headers for Godot 4.x web exports with SharedArrayBuffer
+        self.send_header('Cross-Origin-Opener-Policy', 'same-origin')
+        self.send_header('Cross-Origin-Embedder-Policy', 'require-corp')
+        # Cache control
+        self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate')
+        super().end_headers()
+
+with socketserver.TCPServer(('', PORT), CORSHTTPRequestHandler) as httpd:
+    print(f'Serving at http://localhost:{PORT}')
+    httpd.serve_forever()
+"
